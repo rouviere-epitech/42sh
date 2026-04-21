@@ -20,6 +20,7 @@ typedef struct shell_parameters_s {
     char **command;
     char *command_real_path;
     char *home;
+    FILE *config;
 } shell_parameters_t;
 typedef struct git_detector_s {
     char *path_to_dgit;

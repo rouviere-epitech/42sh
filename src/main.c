@@ -109,7 +109,7 @@ int main_loop(shell_parameters_t *shell)
 int main(int ac, char **av, char **env)
 {
     shell_parameters_t shell = {RUNNING, NULL, {'\0'}, NULL, 0, 0, 0, -1,
-        NULL, NULL, NULL, NULL};
+        NULL, NULL, NULL, NULL, NULL};
 
     if (ac > 2)
         return EXIT_FAIL;
@@ -117,6 +117,7 @@ int main(int ac, char **av, char **env)
         return EXIT_FAIL;
     shell.env = duplicate_env(env);
     create_paths(&shell);
+    config_innit(&shell);
     main_loop(&shell);
     return SUCCESS;
 }

@@ -40,7 +40,7 @@ clean:
 	rm -f *.gcda *.gcno *.pch
 
 fclean: clean
-	rm -f $(NAME) history
+	rm -f $(NAME) history .codshrc
 
 re: fclean all
 
