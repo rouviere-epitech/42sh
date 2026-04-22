@@ -76,4 +76,5 @@ int where(shell_parameters_t *shell);
 int safe_dup2(int fd, int target);
 int which(shell_parameters_t *shell);
 void config_innit(shell_parameters_t *shell);
+int repeat_command(shell_parameters_t *shell, char **args);
 #endif /* PROTOTYPES_H_ */
