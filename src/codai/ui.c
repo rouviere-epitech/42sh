@@ -31,7 +31,7 @@ static int send_prompt(shell_parameters_t *shell, char *prompt)
 {
     char command[4096];
     char *api_key = my_getenv(shell->env, "API_KEY");
-    char *model = "llama3-8b-8192";
+    char *model = "openai/gpt-oss-120b";
 
     if (!api_key)
         return EXIT_FAIL;
