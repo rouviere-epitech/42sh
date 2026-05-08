@@ -52,11 +52,13 @@ static int chat_main_loop(void)
     char line[256];
 
     while (fgets(line, sizeof(line), stdin)) {
+        printf("codAI > ");
         line[strcspn(line, "\n")] = 0;
         if (strcmp(line, ":exit") == SUCCESS)
             return COMMAND_FOUND;
         if (send_prompt(line))
             return EXIT_FAIL;
+        printf("\n");
     }
     return COMMAND_ERROR;
 }
