@@ -8,6 +8,6 @@
     #define DOTENV_H
     #include "shell.h"
 
-int load_env(shell_parameters_t *shell, char *to_search);
+int load_dotenv(shell_parameters_t *shell, char *to_search);
 
 #endif /* !DOTENV_H */

@@ -24,7 +24,7 @@ static int get_value(char line[256], shell_parameters_t *shell,
     return EXIT_FAIL;
 }
 
-int load_env(shell_parameters_t *shell, char *to_search)
+int load_dotenv(shell_parameters_t *shell, char *to_search)
 {
     FILE *file = fopen(".env", "r");
     char line[256];

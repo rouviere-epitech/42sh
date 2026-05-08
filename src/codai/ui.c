@@ -10,13 +10,31 @@
 #include "dotenv.h"
 #include "global.h"
 #include "env.h"
+#include "global.h"
+
+static int chat_main_loop(shell_parameters_t *shell)
+{
+    return SUCCESS;
+}
 
 int codai_new_chat(shell_parameters_t *shell)
 {
     char *username = my_getenv(shell->env, "USERNAME");
 
     if (username)
-        printf("Bonjour %s, comment je peux vous aider ?\n", username);
+        printf("Bonjour %s, quelle est la mission du jour ?\n", username);
     else
-        printf("Bonjour, comment je peux vous aider ?\n");
+        printf("Bonjour, quelle est la mission du jour ?\n");
+    return chat_main_loop(shell);
+}
+
+int launch_codai(shell_parameters_t *shell)
+{
+    int api_key = load_dotenv(shell, "API_KEY");
+
+    if (api_key != SUCCESS) {
+        printf("codai: NO API KEY FOUND.\n");
+        return EXIT_FAIL;
+    }
+    return codai_new_chat(shell);
 }
