@@ -8,4 +8,6 @@
     #define CODAI_H
     #include "shell.h"
 
+    int launch_codai(shell_parameters_t *shell);
+
 #endif /* !CODAI_H */

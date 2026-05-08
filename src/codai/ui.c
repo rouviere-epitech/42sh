@@ -12,8 +12,22 @@
 #include "env.h"
 #include "global.h"
 
+static int send_prompt(shell_parameters_t *shell, char *prompt)
+{
+    return SUCCESS;
+}
+
 static int chat_main_loop(shell_parameters_t *shell)
 {
+    char line[256];
+
+    while (fgets(line, sizeof(line), stdin)) {
+        line[strcspn(line, "\n")] = 0;
+        if (strcmp(line, ":exit") == SUCCESS)
+            return SUCCESS;
+        if (send_prompt(shell, line))
+            return EXIT_FAIL;
+    }
     return SUCCESS;
 }
 
