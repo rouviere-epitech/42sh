@@ -10,22 +10,33 @@
 #include "env.h"
 #include "global.h"
 
+static int get_value(char line[256], shell_parameters_t *shell,
+    char *to_search)
+{
+    char *key = strtok(line, "=");
+    char *value = strtok(NULL, "=");
+
+    if (key && value) {
+        my_setenv(shell, to_search, value);
+        return SUCCESS;
+    } else
+        return EXIT_FAIL;
+    return EXIT_FAIL;
+}
+
 int load_env(shell_parameters_t *shell, char *to_search)
 {
     FILE *file = fopen(".env", "r");
     char line[256];
     int found = EXIT_FAIL;
-    char *key = NULL;
-    char *value = NULL;
 
     if (!file)
         return EXIT_FAIL;
     while (fgets(line, sizeof(line), file)) {
         line[strcspn(line, "\n")] = 0;
         if (strncmp(to_search, line, strlen(to_search))
-            && line[strlen(to_search)] == '=') {
-            found = SUCCESS;
-        }
+            && line[strlen(to_search)] == '=')
+            found = get_value(line, shell, to_search);
     }
     fclose(file);
     return found;
