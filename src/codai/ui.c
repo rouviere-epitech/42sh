@@ -12,9 +12,39 @@
 #include "env.h"
 #include "global.h"
 
+static int print_answer(char *command)
+{
+    FILE *fp = popen(command, "r");
+    char buffer[2048];
+
+    if (fp == NULL) {
+        printf("CodAI: something went wrong. Please try again.\n");
+        return EXIT_FAIL;
+    }
+    while (fgets(buffer, sizeof(buffer), fp) != NULL)
+        printf("%s", buffer);
+    pclose(fp);
+    return SUCCESS;
+}
+
 static int send_prompt(shell_parameters_t *shell, char *prompt)
 {
-    return SUCCESS;
+    char command[4096];
+    char *api_key = getenv("API_KEY");
+    char *model = "llama3-8b-8192";
+
+    if (!api_key)
+        return EXIT_FAIL;
+    snprintf(command, sizeof(command),
+        "curl https://api.groq.com/openai/v1/chat/completions -s "
+        "-H \"Content-Type: application/json\" "
+        "-H \"Authorization: Bearer %s\" "
+        "-d '{"
+        "\"model\": \"%s\", "
+        "\"messages\": [{\"role\": \"user\", \"content\": \"%s\"}]"
+        "}'",
+        api_key, model, prompt);
+    return print_answer(command);
 }
 
 static int chat_main_loop(shell_parameters_t *shell)
