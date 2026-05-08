@@ -27,7 +27,7 @@ static int print_answer(char *command)
     return SUCCESS;
 }
 
-static int send_prompt(shell_parameters_t *shell, char *prompt)
+static int send_prompt(char *prompt)
 {
     char command[4096];
     char *api_key = getenv("API_KEY");
@@ -47,7 +47,7 @@ static int send_prompt(shell_parameters_t *shell, char *prompt)
     return print_answer(command);
 }
 
-static int chat_main_loop(shell_parameters_t *shell)
+static int chat_main_loop(void)
 {
     char line[256];
 
@@ -55,7 +55,7 @@ static int chat_main_loop(shell_parameters_t *shell)
         line[strcspn(line, "\n")] = 0;
         if (strcmp(line, ":exit") == SUCCESS)
             return COMMAND_FOUND;
-        if (send_prompt(shell, line))
+        if (send_prompt(line))
             return EXIT_FAIL;
     }
     return COMMAND_ERROR;
@@ -69,7 +69,7 @@ int codai_new_chat(shell_parameters_t *shell)
         printf("Bonjour %s, quelle est la mission du jour ?\n", username);
     else
         printf("Bonjour, quelle est la mission du jour ?\n");
-    return chat_main_loop(shell);
+    return chat_main_loop();
 }
 
 int launch_codai(shell_parameters_t *shell)

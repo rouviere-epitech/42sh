@@ -29,14 +29,18 @@ int load_dotenv(shell_parameters_t *shell, char *to_search)
     FILE *file = fopen(".env", "r");
     char line[256];
     int found = EXIT_FAIL;
+    size_t keylen;
 
     if (!file)
         return EXIT_FAIL;
     while (fgets(line, sizeof(line), file)) {
         line[strcspn(line, "\n")] = 0;
-        if (strncmp(to_search, line, strlen(to_search))
-            && line[strlen(to_search)] == '=')
+        keylen = strlen(to_search);
+        if (strlen(line) > keylen &&
+            strncmp(to_search, line, keylen) == 0 &&
+            line[keylen] == '=') {
             found = get_value(line, shell, to_search);
+        }
     }
     fclose(file);
     return found;
