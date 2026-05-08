@@ -27,10 +27,10 @@ static int print_answer(char *command)
     return SUCCESS;
 }
 
-static int send_prompt(char *prompt)
+static int send_prompt(shell_parameters_t *shell, char *prompt)
 {
     char command[4096];
-    char *api_key = getenv("API_KEY");
+    char *api_key = my_getenv(shell->env, "API_KEY");
     char *model = "llama3-8b-8192";
 
     if (!api_key)
@@ -47,16 +47,19 @@ static int send_prompt(char *prompt)
     return print_answer(command);
 }
 
-static int chat_main_loop(void)
+static int chat_main_loop(shell_parameters_t *shell)
 {
     char line[256];
 
-    while (fgets(line, sizeof(line), stdin)) {
+    while (1) {
         printf("codAI > ");
+        fflush(stdout);
+        if (!fgets(line, sizeof(line), stdin))
+            break;
         line[strcspn(line, "\n")] = 0;
         if (strcmp(line, ":exit") == SUCCESS)
             return COMMAND_FOUND;
-        if (send_prompt(line))
+        if (send_prompt(shell, line))
             return EXIT_FAIL;
         printf("\n");
     }
@@ -71,7 +74,7 @@ int codai_new_chat(shell_parameters_t *shell)
         printf("Bonjour %s, quelle est la mission du jour ?\n", username);
     else
         printf("Bonjour, quelle est la mission du jour ?\n");
-    return chat_main_loop();
+    return chat_main_loop(shell);
 }
 
 int launch_codai(shell_parameters_t *shell)
