@@ -54,11 +54,11 @@ static int chat_main_loop(shell_parameters_t *shell)
     while (fgets(line, sizeof(line), stdin)) {
         line[strcspn(line, "\n")] = 0;
         if (strcmp(line, ":exit") == SUCCESS)
-            return SUCCESS;
+            return COMMAND_FOUND;
         if (send_prompt(shell, line))
             return EXIT_FAIL;
     }
-    return SUCCESS;
+    return COMMAND_ERROR;
 }
 
 int codai_new_chat(shell_parameters_t *shell)
@@ -78,7 +78,7 @@ int launch_codai(shell_parameters_t *shell)
 
     if (api_key != SUCCESS) {
         printf("codai: NO API KEY FOUND.\n");
-        return EXIT_FAIL;
+        return COMMAND_ERROR;
     }
     return codai_new_chat(shell);
 }

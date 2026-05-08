@@ -9,6 +9,7 @@
 #include "builtins/misc.h"
 #include "cod_editor.h"
 #include "global.h"
+#include "codai.h"
 
 static int echo_last_exit_status(shell_parameters_t *shell)
 {
@@ -46,6 +47,8 @@ static int handle_misc_lookup(shell_parameters_t *shell)
         return builtin_alias(shell);
     if (strcmp(shell->command[0], "repeat") == 0)
         return builtin_repeat(shell, shell->command);
+    if (strcmp(shell->command[0], "codai") == 0)
+        return launch_codai(shell);
     return SUCCESS;
 }
 
