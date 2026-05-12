@@ -40,7 +40,7 @@ static int print_answer(char *command)
     buffer[bytes_read] = '\0';
     begin = strstr(buffer, "\"content\":");
     limit = strstr(buffer, ",\"reasoning\":");
-    print_in_between(begin, limit);
+    print_in_between(begin + strlen(":\"content\"\""), limit - 1);
     pclose(fp);
     return SUCCESS;
 }
