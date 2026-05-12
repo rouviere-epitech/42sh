@@ -12,17 +12,35 @@
 #include "env.h"
 #include "global.h"
 
+static void print_in_between(char *begin, char *limit)
+{
+    size_t content_len = limit - begin;
+    char content[content_len + 1];
+
+    if (begin && limit) {
+        strncpy(content, begin, content_len);
+        content[content_len] = '\0';
+        printf("%s", content);
+    }
+}
+
 static int print_answer(char *command)
 {
     FILE *fp = popen(command, "r");
-    char buffer[2048];
+    char buffer[4096];
+    size_t bytes_read;
+    char *limit;
+    char *begin;
 
     if (fp == NULL) {
         printf("CodAI: something went wrong. Please try again.\n");
         return EXIT_FAIL;
     }
-    while (fgets(buffer, sizeof(buffer), fp) != NULL)
-        printf("%s", buffer);
+    bytes_read = fread(buffer, 1, sizeof(buffer) - 1, fp);
+    buffer[bytes_read] = '\0';
+    begin = strstr(buffer, "\"content\":");
+    limit = strstr(buffer, ",\"reasoning\":");
+    print_in_between(begin, limit);
     pclose(fp);
     return SUCCESS;
 }
