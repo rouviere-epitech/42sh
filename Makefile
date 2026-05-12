@@ -5,8 +5,8 @@
 ## Compile minishell
 ##
 CC = epiclang
-CFLAGS = -Iinclude -Wall -Wextra -W
-LDLIBS = -lncurses
+CFLAGS = -Iinclude -D_XOPEN_SOURCE_EXTENDED -Wall -Wextra -W
+LDLIBS = -lncurses -lncursesw
 DEBUG_FLAGS = -g3
 
 SRC_DIR = src

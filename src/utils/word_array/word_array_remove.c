@@ -7,7 +7,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include "global.h"
-#include "shell.h"
 #include "utils.h"
 
 int word_array_remove(char ***array, size_t index)

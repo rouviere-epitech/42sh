@@ -19,6 +19,15 @@
     #define GREEN "\033[1;32m"
     #define RESET "\033[0m"
 
+    #include <stddef.h>
+
+typedef struct coods_s {
+    size_t x;
+    size_t y;
+} coords_t;
+
+typedef int status_t;
+
 int my_42sh(int ac, char **av, char **env);
 
 #endif /* GLOBAL_H_ */
