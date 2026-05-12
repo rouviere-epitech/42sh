@@ -12,7 +12,7 @@ DEBUG_FLAGS = -g3
 SRC_DIR = src
 SRC = $(shell find $(SRC_DIR) -name "*.c")
 OBJ = $(SRC:.c=.o)
-NAME = 42sh
+NAME = codsh
 MAIN = main.c
 MAIN_OBJ = $(MAIN:.c=.o)
 
