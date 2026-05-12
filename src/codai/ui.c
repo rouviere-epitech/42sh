@@ -17,6 +17,7 @@ static void print_in_between(char *begin, char *limit)
     size_t content_len = limit - begin;
     char content[content_len + 1];
 
+    printf("🐟 / ");
     if (begin && limit) {
         strncpy(content, begin, content_len);
         content[content_len] = '\0';
