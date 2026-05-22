@@ -24,10 +24,15 @@ typedef struct shell_parameters_s {
     char **command;
     char *command_real_path;
     alias_t *aliases;
+    char *output_buffer;
+    size_t output_len;
 } shell_parameters_t;
 
 void shell_init(shell_parameters_t *shell, char **env);
 int shell_clean(shell_parameters_t *shell);
 int shell_exec_cmd(shell_parameters_t *shell);
+int shell_output_clear(shell_parameters_t *shell);
+int shell_output_append(shell_parameters_t *shell, const char *output,
+    size_t len);
 
 #endif /* !SHELL_H */

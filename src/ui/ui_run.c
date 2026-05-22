@@ -44,6 +44,7 @@ static void init_ncurses(void)
     start_color();
     init_colors();
     keypad(stdscr, TRUE);
+    timeout(50);
 }
 
 status_t ui_run(ui_t *ui)
@@ -53,6 +54,8 @@ status_t ui_run(ui_t *ui)
         return EXIT_FAIL;
     ui->running = true;
     while (ui->running) {
+        if (ui_poll_command(ui) != SUCCESS)
+            return EXIT_FAIL;
         ui_clean(ui);
         if (ui->messages->count == 0)
             display_welcome_message(ui);

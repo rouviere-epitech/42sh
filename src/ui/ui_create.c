@@ -26,8 +26,16 @@ ui_t *ui_create(shell_parameters_t *shell)
     ui->scroll_offset = 0;
     ui->cursor_pos = 0;
     ui->running_command = false;
+    ui->command_pid = -1;
+    ui->command_stdin = -1;
+    ui->command_output = -1;
+    ui->command_escaped = false;
+    ui->command_csi = false;
+    ui->command_skip_lf = false;
+    ui->command_sensitive_input = false;
+    ui->command_message = NULL;
     ui->running = false;
-    for (size_t i = 0; i < MAX_INPUT; i++)
+    for (size_t i = 0; i < UI_MAX_INPUT; i++)
         ui->input[i] = 0;
     ui->input_len = 0;
     return ui;

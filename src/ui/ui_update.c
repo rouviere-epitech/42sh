@@ -5,6 +5,7 @@
 ** Update the UI
 */
 #include <ncurses.h>
+#include <sys/ioctl.h>
 #include "ui/ui.h"
 
 static void init_windows(ui_t *ui)
@@ -23,6 +24,7 @@ static void init_windows(ui_t *ui)
         ui->width,
         0,
         0);
+    ui_scroll_to_bottom(ui);
     ui_clean(ui);
     refresh();
 }
@@ -41,8 +43,15 @@ static void destroy_windows(ui_t *ui)
 
 status_t ui_update(ui_t *ui)
 {
+    struct winsize winsize = {0};
+
     destroy_windows(ui);
     getmaxyx(stdscr, ui->height, ui->width);
     init_windows(ui);
+    if (ui->running_command && ui->command_output != -1) {
+        winsize.ws_row = ui->content_height;
+        winsize.ws_col = ui->content_width;
+        ioctl(ui->command_output, TIOCSWINSZ, &winsize);
+    }
     return SUCCESS;
 }

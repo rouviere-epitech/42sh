@@ -5,8 +5,19 @@
 ** Draw a pill
 */
 #include <ncurses.h>
+#include <stdbool.h>
 #include <string.h>
 #include "ui/pill.h"
+
+static bool can_draw(WINDOW *win, coords_t *coords)
+{
+    int max_y = 0;
+    int max_x = 0;
+
+    getmaxyx(win, max_y, max_x);
+    return coords->y >= 0 && coords->y < max_y &&
+        coords->x >= 0 && coords->x < max_x;
+}
 
 static wchar_t get_icon(int type)
 {
@@ -49,7 +60,8 @@ static void pill_start(WINDOW *win, coords_t *coords, int type)
     wchar_t left = PILL_LEFT_CHAR;
 
     wattron(win, get_foreground_color(type));
-    mvwaddnwstr(win, coords->y, coords->x, &left, 1);
+    if (can_draw(win, coords))
+        mvwaddnwstr(win, coords->y, coords->x, &left, 1);
     wattroff(win, get_foreground_color(type));
     wattron(win, get_background_color(type));
     coords->x++;
@@ -61,7 +73,8 @@ static void pill_end(WINDOW *win, coords_t *coords, int type)
 
     wattroff(win, get_background_color(type));
     wattron(win, get_foreground_color(type));
-    mvwaddnwstr(win, coords->y, coords->x, &right, 1);
+    if (can_draw(win, coords))
+        mvwaddnwstr(win, coords->y, coords->x, &right, 1);
     wattroff(win, get_foreground_color(type));
     coords->x++;
 }
@@ -74,12 +87,16 @@ void ui_draw_pill(WINDOW *win, coords_t *coords, int type, const char *text)
         return;
     pill_start(win, coords, type);
     if (icon) {
-        mvwaddnwstr(win, coords->y, coords->x, &icon, 1);
-        mvwaddch(win, coords->y, coords->x + 1, ' ');
-        coords->x += 2;
+        if (can_draw(win, coords))
+            mvwaddnwstr(win, coords->y, coords->x, &icon, 1);
+        coords->x++;
+        if (can_draw(win, coords))
+            mvwaddch(win, coords->y, coords->x, ' ');
+        coords->x++;
     }
     for (size_t i = 0; text[i] != '\0'; i++) {
-        mvwaddch(win, coords->y, coords->x, text[i]);
+        if (can_draw(win, coords))
+            mvwaddch(win, coords->y, coords->x, text[i]);
         coords->x++;
     }
     pill_end(win, coords, type);

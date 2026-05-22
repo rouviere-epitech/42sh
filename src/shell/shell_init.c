@@ -24,4 +24,6 @@ void shell_init(shell_parameters_t *shell, char **env)
     shell->command = NULL;
     shell->command_real_path = NULL;
     shell->aliases = NULL;
+    shell->output_buffer = NULL;
+    shell->output_len = 0;
 }

@@ -17,6 +17,7 @@ int editor_help(int code)
     printf("  ./cod --version       Show version\n\n");
     printf("\033[1;35mKEYBINDS:\033[0m\n");
     printf("  Ctrl + S              Save file\n");
+    printf("  Ctrl + D / Ctrl + C   Quit editor\n");
     printf("  Esc                   Quit editor\n\n");
     return code;
 }

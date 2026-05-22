@@ -22,8 +22,8 @@
     #include <stddef.h>
 
 typedef struct coods_s {
-    size_t x;
-    size_t y;
+    int x;
+    int y;
 } coords_t;
 
 typedef int status_t;

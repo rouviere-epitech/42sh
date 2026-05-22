@@ -12,7 +12,8 @@
 
 typedef enum message_type_e {
     MSG_INPUT,
-    MSG_OUTPUT
+    MSG_OUTPUT,
+    MSG_CHECK
 } message_type_t;
 
 typedef struct message_s {

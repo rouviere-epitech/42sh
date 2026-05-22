@@ -23,5 +23,7 @@ int shell_clean(shell_parameters_t *shell)
     }
     safe_free((void **)&shell->line);
     safe_free((void **)&shell->command_real_path);
+    safe_free((void **)&shell->output_buffer);
+    shell->output_len = 0;
     return SUCCESS;
 }
